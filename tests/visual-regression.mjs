@@ -116,8 +116,8 @@ async function compararScreenshot(pagina, nome) {
   const atual = await pagina.screenshot({ fullPage: false });
   // Captura atual sempre gravada (gitignored) para o artefato do CI
   // permitir regenerar a baseline no mesmo ambiente que reprova.
-  writeFileSync(join(BASELINES, `${nome}.atual.png`), atual);
   mkdirSync(BASELINES, { recursive: true });
+  writeFileSync(join(BASELINES, `${nome}.atual.png`), atual);
   const caminho = join(BASELINES, `${nome}.png`);
   if (ATUALIZAR || !existsSync(caminho)) {
     writeFileSync(caminho, atual);
