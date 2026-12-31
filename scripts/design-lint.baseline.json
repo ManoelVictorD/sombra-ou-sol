@@ -1,0 +1,10 @@
+{
+  "criterio": "A160 design-lint ratchet",
+  "nota": "Valores crus existentes na adocao. Falha se aumentar ou surgir valor novo fora desta baseline. Baixar a baseline ao migrar para token: node scripts/design-lint.mjs --update-baseline",
+  "total": 3,
+  "entradas": {
+    "index.html|cor|#5c1f08": 1,
+    "src/styles/fontes-tokens.css|tipografia|font-family:\"archivo variable\"": 1,
+    "src/styles/fontes-tokens.css|tipografia|font-family:\"jetbrains mono variable\"": 1
+  }
+}

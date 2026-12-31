@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Jogo de decisões cuidando de idoso, criança e trabalhador ao sol: continuar com cuidado, pausar na sombra ou pedir socorro. Fonte INMET, 21/12/2026."
+    />
+    <meta name="theme-color" content="#5c1f08" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Sombra ou Sol: cuidar de quem está ao sol" />
+    <meta property="og:description" content="Cenas de onda de calor: continuar com cuidado, pausar na sombra ou pedir socorro. Treino em linguagem simples." />
+    <meta property="og:url" content="https://manoelvictord.github.io/sombra-ou-sol/" />
+    <meta property="og:image" content="https://manoelvictord.github.io/sombra-ou-sol/screenshots/jogo-desktop.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "Sombra ou Sol",
+        "url": "https://manoelvictord.github.io/sombra-ou-sol/",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "pt-BR",
+        "description": "Jogo de decisões de cuidado no calor para idoso, criança e trabalhador.",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <title>Sombra ou Sol: cuidar de quem está ao sol</title>
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o jogo</a>
+    <div id="app" data-estado="carregando" aria-busy="true">
+      <p class="carregando-texto" role="status">
+        Carregando o dia de calor...
+      </p>
+    </div>
+    <noscript>
+      <p>
+        Este jogo precisa de JavaScript para jogar as cenas. Sem ele, leia o resumo no README: onda de calor de grande perigo na semana do Natal (INMET, 21/12/2026). Sombra, água e socorro quando houver confusão ou desmaio.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
