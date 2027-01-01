@@ -1,39 +1,54 @@
-# Runbook de operacao
+# Operacao do Sombra ou Sol
 
-Operacao do sombra-ou-sol: pagina estatica no GitHub Pages e
-nenhum servico operado com dado de usuario; o historico fica no
-aparelho de quem usa.
+Este roteiro cobre a pagina do jogo de decisoes no calor publicada no
+GitHub Pages. Nao existe servidor nosso nem conta de jogador: as 18
+cenas vivem no codigo, o placar fica no aparelho e a unica coisa que
+pode cair e a pagina estatica ou um workflow do repositorio.
 
-## Sinais
+## Como a pagina sobe
 
-- Uptime horario em `.github/workflows/uptime.yml`: falha abre issue de
-  alerta e a recuperacao fecha o ciclo.
-- SLO numerico em `docs/SLO.md` e plano em `INCIDENT-RESPONSE.md`.
-- security.txt publicado em `public/.well-known/security.txt`.
+Push no main dispara o workflow de Pages, que roda `npm run build`
+com tsc e Vite e publica o dist. Antes de empurrar mudanca em
+src/core/casos.ts ou src/core/jogo.ts, rodar `npm test` e
+`npm run typecheck` na maquina; cena nova sem fonte e data nao entra,
+porque o jogo ensina cuidado com idoso, crianca e trabalhador e
+numero sem fonte vira desinformacao de saude.
 
-## Resposta
+## Sinais de que esta saudavel
 
-1. Confirmar o alcance: Pages, repositorio, dependencias ou workflows.
-2. Conter: reverter o commit pelo historico, desativar o workflow
-   afetado e rotacionar segredo exposto antes de qualquer outra coisa.
-3. Rollback: republicar a versao anterior da pagina; o drill de
-   rollback roda no CI com RTO medido (job Drill de rollback).
-4. Corrigir na mesma passada, com teste que reproduz o problema.
-5. Re-verificar CI no HEAD, Pages ao vivo e alertas abertos.
-6. Registrar o ocorrido no CHANGELOG com data e causa.
+O uptime horario abre issue se a pagina nao responder ou se o titulo
+sumir. Saude completa e: pagina abrindo na sessao curta de 6 cenas,
+historico gravando na chave sombra-ou-sol:historico:v2, console
+silencioso no job proprio e frescor da fonte INMET dentro da validade
+pelo `npm run check:frescor`. Alerta de dependencia ou de CodeQL
+aberto tambem e sinal vermelho, mesmo com a pagina no ar.
 
-## Release
+## Quando algo quebra
 
-Tag SemVer dispara `.github/workflows/release.yml` com SBOM SPDX e
-atestacao de proveniencia. Correcao de release publicada sai em versao
-nova, nunca reescrevendo a tag.
+Jogador relata placar errado: reproduzir com a semente e o nivel da
+sessao, conferir placar() em src/core/jogo.ts e o registro validado
+em src/core/historico.ts; historico adulterado precisa virar aviso
+na tela, nunca tela branca. Pagina fora do ar: olhar o run de Pages
+e o de uptime, nessa ordem. Fonte vencida: atualizar casos e datas
+com a fonte nova antes de qualquer outra mudanca, porque cena com
+temperatura velha ensina a decisao errada.
 
-## Postmortem sem culpa (ESP-10, 2026-12-23)
+## Voltar atras
 
-Incidente relevante fechado ganha registro escrito neste repositorio:
-impacto, linha do tempo, causas contribuintes e acoes preventivas com
-dono e prazo, revisado antes de fechar. Sem apontar pessoa como causa:
-o sistema e que falhou. Fonte do criterio: Google SRE Book, capitulo
-15, Postmortem Culture, inserido no catalogo em 2026-12-22. Superficie
-operada aqui: jogo estatico no navegador, sem servidor, sem conta e sem coleta. A licao vira criterio, teste ou trava
-quando couber, e o registro fica ligado ao commit da correcao.
+Rollback aqui e republicar a versao anterior da pagina: reverter o
+commit defeituoso com commit novo, aguardar o Pages e jogar uma
+sessao curta inteira conferindo placar e historico. O drill de
+rollback do CI mede esse caminho com RTO; se o defeito for so de
+texto de cena, a reversao pode ser so do arquivo da cena, sem tocar
+no motor. Historico ja gravado no aparelho do jogador nunca e
+apagado por rollback nosso.
+
+## Quem chamar
+
+Mantenedor: Manoel Victor Duarte, pelo repositorio
+ManoelVictorD/sombra-ou-sol. Falha que envolva orientacao de saude
+errada escala na hora, com a cena, a fonte e a data em questao, e a
+correcao entra antes de qualquer melhoria. Relato de seguranca vai
+pelo canal privado do SECURITY.md. Depois do conserto, registrar no
+CHANGELOG o que quebrou, como foi visto e qual teste novo impede a
+repeticao na proxima onda de calor.

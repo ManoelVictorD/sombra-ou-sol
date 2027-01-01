@@ -11,7 +11,7 @@ import {
 const valido: Registro = {
   data: "2026-12-21T12:00:00.000Z",
   nivel: "completo",
-  acertos: 9,
+  respostasBoas: 9,
   total: 12,
   percentual: 75,
 };
@@ -21,7 +21,7 @@ describe("histórico local", () => {
     expect(validarRegistro(valido)).toEqual(valido);
     expect(validarRegistro(null)).toBeNull();
     expect(validarRegistro("texto")).toBeNull();
-    expect(validarRegistro({ ...valido, acertos: 99 })).toBeNull();
+    expect(validarRegistro({ ...valido, respostasBoas: 99 })).toBeNull();
     expect(validarRegistro({ ...valido, percentual: 101 })).toBeNull();
     expect(validarRegistro({ ...valido, data: "ontem" })).toBeNull();
     expect(validarRegistro({ ...valido, total: 0 })).toBeNull();
@@ -43,7 +43,7 @@ describe("histórico local", () => {
       registros = adicionarRegistro(registros, valido);
     }
     expect(registros).toHaveLength(LIMITE_REGISTROS);
-    expect(adicionarRegistro(registros, { ...valido, acertos: -1 })).toHaveLength(
+    expect(adicionarRegistro(registros, { ...valido, respostasBoas: -1 })).toHaveLength(
       LIMITE_REGISTROS,
     );
   });

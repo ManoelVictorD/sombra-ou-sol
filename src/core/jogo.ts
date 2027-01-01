@@ -155,22 +155,22 @@ export function avancar(partida: Partida): boolean {
 }
 
 export interface Placar {
-  acertos: number;
+  respostasBoas: number;
   total: number;
   percentual: number;
   pontos: number;
   pontosMaximos: number;
   melhorSequencia: number;
-  porDecisao: Record<Decisao, { acertos: number; total: number }>;
+  porDecisao: Record<Decisao, { respostasBoas: number; total: number }>;
 }
 
 export function placar(partida: Partida): Placar {
   const porDecisao: Placar["porDecisao"] = {
-    socorro: { acertos: 0, total: 0 },
-    "pausar": { acertos: 0, total: 0 },
-    "continuar": { acertos: 0, total: 0 },
+    socorro: { respostasBoas: 0, total: 0 },
+    "pausar": { respostasBoas: 0, total: 0 },
+    "continuar": { respostasBoas: 0, total: 0 },
   };
-  let acertos = 0;
+  let respostasBoas = 0;
   let pontos = 0;
   for (const resposta of partida.respostas) {
     const caso = partida.casos.find((c) => c.id === resposta.casoId);
@@ -178,15 +178,15 @@ export function placar(partida: Partida): Placar {
     porDecisao[caso.decisao].total += 1;
     pontos += resposta.pontos;
     if (resposta.certa) {
-      acertos += 1;
-      porDecisao[caso.decisao].acertos += 1;
+      respostasBoas += 1;
+      porDecisao[caso.decisao].respostasBoas += 1;
     }
   }
   const total = partida.respostas.length;
   return {
-    acertos,
+    respostasBoas,
     total,
-    percentual: total === 0 ? 0 : Math.round((acertos / total) * 100),
+    percentual: total === 0 ? 0 : Math.round((respostasBoas / total) * 100),
     pontos,
     pontosMaximos: total * (PONTOS_ACERTO + MAX_CONFERENCIAS * PONTOS_CONFERENCIA),
     melhorSequencia: partida.melhorSequencia,

@@ -267,7 +267,7 @@ async function main() {
         (await pagina.locator(".livro-vazio").count()) === 1,
       );
       await pagina.evaluate(() =>
-        window.localStorage.setItem("sombra-ou-sol:historico:v1", "{quebrado"),
+        window.localStorage.setItem("sombra-ou-sol:historico:v2", "{quebrado"),
       );
       await pagina.getByRole("button", { name: "Meu histórico" }).click();
       conferir("estado erro do histórico", (await pagina.locator(".livro-erro").count()) === 1);

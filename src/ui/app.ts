@@ -197,7 +197,7 @@ export function montarApp(raiz: HTMLElement): void {
         salvarRegistro({
           data: new Date().toISOString(),
           nivel: partida.nivel,
-          acertos: p.acertos,
+          respostasBoas: p.respostasBoas,
           total: p.total,
           percentual: p.percentual,
         });
@@ -304,7 +304,7 @@ export function montarApp(raiz: HTMLElement): void {
     );
     visor.append(
       el("span", "visor-item", `Cena ${Math.min(partida.indice + 1, partida.casos.length)} de ${partida.casos.length}`),
-      el("span", "visor-item", `Acertos: ${p.acertos}`),
+      el("span", "visor-item", `Acertos: ${p.respostasBoas}`),
       el("span", "visor-item", `Sequência: ${partida.sequencia}`),
       el("span", "visor-item", `Pontos: ${p.pontos}`),
       progresso,
@@ -428,7 +428,7 @@ export function montarApp(raiz: HTMLElement): void {
     recibo.append(
       el("p", "recibo-cabeca", "Comprovante final · via do cliente"),
       el("h2", "recibo-titulo", "Treino fechado"),
-      el("p", "fim-placar", `${p.acertos} de ${p.total} acertos (${p.percentual}%)`),
+      el("p", "fim-placar", `${p.respostasBoas} de ${p.total} acertos (${p.percentual}%)`),
       el("p", "fim-patente", `Patente: ${patente(p)} · ${p.pontos} de ${p.pontosMaximos} pontos`),
       el("p", "", veredito(p)),
       el("p", "", `Melhor sequência: ${p.melhorSequencia} decisões certas seguidas.`),
@@ -436,7 +436,7 @@ export function montarApp(raiz: HTMLElement): void {
     const tabela = el("ul", "fim-decisoes");
     for (const decisao of DECISOES) {
       const linha = p.porDecisao[decisao];
-      tabela.append(el("li", "", `${ROTULOS[decisao]}: ${linha.acertos} de ${linha.total}`));
+      tabela.append(el("li", "", `${ROTULOS[decisao]}: ${linha.respostasBoas} de ${linha.total}`));
     }
     recibo.append(tabela);
     const revisao = el("div", "revisao");
@@ -583,7 +583,7 @@ export function montarApp(raiz: HTMLElement): void {
           el(
             "li",
             "",
-            `${data} · sessão ${registro.nivel}: ${registro.acertos} de ${registro.total} (${registro.percentual}%)`,
+            `${data} · sessão ${registro.nivel}: ${registro.respostasBoas} de ${registro.total} (${registro.percentual}%)`,
           ),
         );
       }

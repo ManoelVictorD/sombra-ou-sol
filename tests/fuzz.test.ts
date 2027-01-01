@@ -48,7 +48,7 @@ describe("fuzz determinístico", () => {
       const lixo = JSON.stringify(
         Array.from({ length: Math.floor(aleatorio() * 5) }, () => ({
           data: aleatorio(),
-          acertos: aleatorio() * 100,
+          respostasBoas: aleatorio() * 100,
         })),
       );
       const lido = lerHistorico(lixo);

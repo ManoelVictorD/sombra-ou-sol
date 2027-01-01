@@ -7,13 +7,13 @@ describe("pares de parâmetros do jogo (A196)", () => {
   it("cobre os pares e mantém tamanho e pontuação coerentes", () => {
     const niveis: Nivel[] = ["curto", "completo", "treino"];
     const sementes = [1, 42, 2026];
-    const acertos = [true, false];
+    const respostasBoas = [true, false];
     const conferencias = [0, 1, 3, 9];
-    const tamanhos = [niveis.length, sementes.length, acertos.length, conferencias.length];
+    const tamanhos = [niveis.length, sementes.length, respostasBoas.length, conferencias.length];
     const pares = new Set<string>();
     for (const nivel of niveis)
       for (const semente of sementes)
-        for (const certa of acertos)
+        for (const certa of respostasBoas)
           for (const conf of conferencias) {
             const valores = [nivel, semente, certa, conf];
             for (let i = 0; i < 4; i++)

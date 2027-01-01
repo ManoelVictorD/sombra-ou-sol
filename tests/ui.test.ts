@@ -87,7 +87,7 @@ describe("interface", () => {
     const raiz = montar();
     clicarPorTexto(raiz, "Meu histórico");
     expect(raiz.textContent).toContain("Nenhuma sessão registrada");
-    window.localStorage.setItem("sombra-ou-sol:historico:v1", "{quebrado");
+    window.localStorage.setItem("sombra-ou-sol:historico:v2", "{quebrado");
     clicarPorTexto(raiz, "Jogar");
     clicarPorTexto(raiz, "Meu histórico");
     expect(raiz.textContent).toContain("ilegível");
@@ -174,9 +174,9 @@ describe("interface, caminhos restantes", () => {
 
   it("apaga histórico com registros", () => {
     window.localStorage.setItem(
-      "sombra-ou-sol:historico:v1",
+      "sombra-ou-sol:historico:v2",
       JSON.stringify([
-        { data: "2026-12-21T12:00:00.000Z", nivel: "curto", acertos: 4, total: 6, percentual: 67 },
+        { data: "2026-12-21T12:00:00.000Z", nivel: "curto", respostasBoas: 4, total: 6, percentual: 67 },
       ]),
     );
     const raiz = montar();

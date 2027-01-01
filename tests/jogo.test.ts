@@ -92,9 +92,9 @@ describe("partida", () => {
       avancar(partida);
     }
     const p = placar(partida);
-    expect(p.acertos).toBe(18);
+    expect(p.respostasBoas).toBe(18);
     expect(p.percentual).toBe(100);
-    expect(p.porDecisao.socorro).toEqual({ acertos: 6, total: 6 });
+    expect(p.porDecisao.socorro).toEqual({ respostasBoas: 6, total: 6 });
     expect(p.pontos).toBe(1800);
     expect(p.pontosMaximos).toBe(2340);
     expect(veredito(p)).toContain("Cuidado dominado");
@@ -154,7 +154,7 @@ describe("placar parcial", () => {
       avancar(partida);
     }
     const p = placar(partida);
-    expect(p.acertos).toBe(4);
+    expect(p.respostasBoas).toBe(4);
     expect(p.percentual).toBe(67);
   });
 });

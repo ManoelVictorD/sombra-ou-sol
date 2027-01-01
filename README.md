@@ -26,3 +26,13 @@ npm run build
 - **Canary token (A49) plantado em 31/12/2026:** https://r1cwk8kojimohsigx0v7pl024.canarytokens.com/
 
 Licença MIT. Autor: Manoel Victor Duarte.
+
+## Testes
+
+Matriz de testes A65 em docs/MATRIZ-TESTES.md: unidade do motor e do
+historico, interface em jsdom, fuzz de partidas e de historico
+adulterado, metamorfico de embaralhar cenas, axe e regressao visual
+em 3 tamanhos, console silencioso, mutacao dirigida, cobertura com
+piso, performance, frescor da fonte e gates de seguranca no CI.
+Operacao da pagina em docs/RUNBOOK.md.
+

@@ -33,7 +33,7 @@ registros, apagável pela interface. Nenhum dado sai do aparelho.
 |---|---|---|
 | `data` | texto ISO | Quando a sessão terminou |
 | `nivel` | texto até 40 caracteres | Sessão curta, completa ou treino livre |
-| `acertos` | inteiro | Decisões certas da sessão |
+| `respostasBoas` | inteiro | Decisões certas da sessão |
 | `total` | inteiro de 1 a 100 | Cenas jogadas na sessão |
 | `percentual` | inteiro de 0 a 100 | Acerto percentual da sessão |
 
